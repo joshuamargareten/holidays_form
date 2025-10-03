@@ -1,0 +1,1029 @@
+/* app/hf/hf.css */
+
+/* =========================================
+   Fonts: TT Norms (placed under /public/fonts)
+   ========================================= */
+@font-face {
+    font-family: "TT Norms";
+    src: url("/holiday_form_ui/fonts/TT-Norms-Light.otf") format("opentype");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "TT Norms";
+    src: url("/holiday_form_ui/fonts/TT-Norms-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "TT Norms";
+    src: url("/holiday_form_ui/fonts/TT-Norms-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* (Optional italics if you use them)
+  @font-face { font-family:"TT Norms"; src:url("/fonts/TT-Norms-Light-Italic.otf") format("opentype"); font-weight:300; font-style:italic; font-display:swap; }
+  @font-face { font-family:"TT Norms"; src:url("/fonts/TT-Norms-Medium-Italic.otf") format("opentype"); font-weight:500; font-style:italic; font-display:swap; }
+  @font-face { font-family:"TT Norms"; src:url("/fonts/TT-Norms-Bold-Italic.otf") format("opentype"); font-weight:700; font-style:italic; font-display:swap; }
+  */
+
+/* =========================================
+     Brand & Theme Variables
+     ========================================= */
+:root {
+    --brand-primary: #1b1464;
+    /* deep indigo */
+    --brand-accent: #007dc5;
+    /* vivid blue */
+    --brand-bg: #f1f2f2;
+    /* light gray */
+    --page-bg: #ffffff;
+    /* white */
+
+    --text: #1b1464;
+    /* default text color */
+    --muted: rgba(27, 20, 100, 0.60);
+
+    --radius: 30px;
+    /* global rounded corners for elements (not container) */
+
+    /* Calendar-specific */
+    --cal-bg: #ffffff;
+    /* calendar background pure white */
+    --cell-bg: var(--brand-bg);
+    --cell-text: var(--text);
+    --selection: var(--brand-accent);
+    --holiday-mix: color-mix(in srgb, #f1f2f2 82%, #007dc5 18%);
+    /* highlighted cell */
+    --badge-bg: rgba(27, 20, 100, 0.12);
+    /* light version of text color */
+}
+
+html,
+body {
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: "TT Norms", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+/* =========================================
+     Page & Container
+     ========================================= */
+.hf-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+    background: var(--page-bg);
+    /* page white */
+}
+
+/* FORM CONTAINER (inside should hold logo + header text) */
+.hf-form {
+    display: grid;
+    gap: 16px;
+    color: var(--text);
+    background: var(--brand-bg);
+    /* container f1f2f2 */
+    border-radius: 0;
+    /* container should NOT be rounded */
+    padding: 20px;
+    /* no shadows anywhere */
+    box-shadow: none;
+}
+
+/* Header row stays inside the container */
+.hf-header {
+    background: var(--brand-bg);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 0px;
+}
+
+/* Logo a bit bigger + padding on top */
+.hf-logo {
+    padding-top: 12px;
+}
+
+.hf-logo {
+    display: block;
+    height: clamp(36px, 14vw, 100px);
+    /* scales with viewport */
+    width: auto;
+    /* preserve aspect ratio */
+    max-width: 100%;
+    /* never overflow its box */
+}
+
+/* Right-aligned form title (same level as logo, uppercase) */
+.hf-title {
+    margin-left: auto;
+    text-align: right;
+    /* right side aligned */
+    color: var(--brand-accent);
+    /* request: header text 007dc5 */
+    font-weight: 300;
+    /* light font */
+    letter-spacing: 0.06em;
+    font-size: 25px;
+    /* a bit bigger */
+    text-transform: uppercase;
+    /* SET YOUR YOM TOV SCHEDULE */
+}
+
+/* Section headers & helper text: right side */
+.hf-form h2 {
+    margin: 8px 0 0;
+    font-size: 20px;
+    /* a bit bigger */
+    color: var(--brand-accent);
+    /* 007dc5 */
+    font-weight: 500;
+    /* light */
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    /* right aligned */
+}
+
+/* Helper text over calendar stays right-aligned */
+.hf-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 4px 2px 8px;
+    text-align: left;
+    /* right side aligned */
+}
+
+/* =========================================
+     Labels & Inputs
+     ========================================= */
+.hf-form label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--brand-primary);
+    /* labels 1b1464 */
+}
+
+.hf-form label>span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.hf-form label em {
+    font-style: normal;
+    color: var(--brand-accent);
+}
+
+/* Inputs: white, rounded 30px, NO borders; on focus 007dc5 border
+     To avoid layout shift, we reserve a transparent border by default. */
+.hf-form input,
+.hf-form select,
+.hf-form textarea {
+    background: #ffffff;
+    /* inputs white */
+    border: 2px solid transparent;
+    /* "no border" look but preserves space */
+    border-radius: 30px;
+    /* 30px */
+    padding: 6px 8px;
+    font-size: 14px;
+    color: var(--brand-accent);
+    outline: none;
+    box-shadow: none;
+    /* no shadows anywhere */
+}
+
+.hf-form input:focus,
+.hf-form select:focus,
+.hf-form textarea:focus {
+    border-color: var(--brand-accent);
+    /* on focus 007dc5 border */
+}
+
+.hf-form textarea {
+    font-size: 12px;
+}
+
+
+/* Two-column row when wider */
+.hf-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Inline/stack helpers (voicemail select + input stacked, full width) */
+.hf-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hf-stack select,
+.hf-stack input {
+    width: 100%;
+}
+
+/* Errors */
+.hf-error {
+    color: #b91c1c;
+    font-size: 12px;
+    margin-top: 2px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+}
+
+/* Submit Button: full width, centered text */
+.hf-submit {
+    appearance: none;
+    border: none;
+    /* no border */
+    background: var(--brand-primary);
+    /* 1b1464 solid */
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    /* 30px */
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    /* full width */
+    text-align: center;
+    /* centered text */
+    box-shadow: none;
+    /* no shadows */
+    transition: background .15s ease;
+}
+
+.hf-submit:hover {
+    background: var(--brand-accent);
+    /* hover → 007dc5 */
+}
+
+/* =========================================
+     Calendar Wrapper
+     ========================================= */
+.hf-calendar {
+    background: var(--cal-bg);
+    /* pure white */
+    border-radius: 30px;
+    /* container not rounded */
+    padding: 14px;
+    box-shadow: none;
+    /* no shadows */
+}
+
+.hf-table {
+    border-collapse: separate;
+    border-spacing: 10px;
+    width: 100%;
+}
+
+.hf-table thead th {
+    text-align: center;
+    font-size: 12px;
+    color: var(--brand-primary);
+    font-weight: 700;
+    padding: 6px;
+    opacity: 0.9;
+}
+
+.hf-empty {
+    text-align: center;
+    color: var(--brand-primary);
+    padding: 24px;
+}
+
+.hf-pad {
+    background: transparent;
+}
+
+/* =========================================
+     Calendar Cells
+     ========================================= */
+.hf-cell {
+    vertical-align: top;
+    position: relative;
+    background: var(--cell-bg);
+    /* f1f2f2 */
+    border-radius: 20px;
+    /* 30px (cells stay rounded) */
+    min-width: 140px;
+    max-width: 140px;
+    height: 160px;
+    /* fixed height */
+    padding: 0;
+    overflow: hidden;
+    /* contain overlay */
+    color: var(--cell-text);
+    /* 1b1464 */
+    box-shadow: none;
+    /* no shadows */
+}
+
+/* Highlighted cell */
+.hf-cell.is-holiday {
+    /* fallback first for older browsers */
+    background: #e9eef4;
+    /* then the requested color-mix (if supported it will override) */
+    background: var(--holiday-mix);
+}
+
+/* Layout inside cell */
+.hf-cell-body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    /* header, day text, footer */
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+}
+
+/* Header: two corner badges (civil left, Hebrew right) */
+.hf-cell-header {
+    position: relative;
+    height: 28px;
+    /* reserve space for badges */
+}
+
+/* circular badges */
+.hf-hd,
+/* Hebrew (right) */
+.hf-gd
+
+/* Civil (left) */
+    {
+    position: absolute;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    /* light text color */
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--cell-text);
+    /* text color base */
+}
+
+/* Civil date (left top corner) */
+.hf-gd {
+    left: 0;
+}
+
+/* Hebrew date (right top corner) — in 007dc5 */
+.hf-hd {
+    right: 0;
+    color: var(--selection);
+    /* 007dc5 */
+    font-size: 13px;
+    font-family: "Noto Sans Hebrew", "Rubik", Arial, sans-serif;
+}
+
+/* Centered day name; bold */
+.hf-cell-content {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    margin-top: 6px;
+    padding: 0 6px;
+}
+
+.hf-daytext {
+    color: var(--cell-text);
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 700;
+    /* day name text bold */
+}
+
+/* Footer: selection text centered, accent color */
+.hf-cell-footer {
+    display: grid;
+    place-items: center;
+    margin-top: 6px;
+    padding: 0 6px 2px;
+    text-align: center;
+}
+
+.hf-selection {
+    font-weight: 700;
+    color: var(--selection);
+    /* 007dc5 */
+    font-size: 13px;
+}
+
+/* =========================================
+     Overlay Controls (inside cell, absolute)
+     No shadows, no borders
+     ========================================= */
+.hf-popover {
+    position: absolute;
+    z-index: 5;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    background: #ffffff;
+    border: none;
+    /* no borders */
+    border-radius: 15px;
+    padding: 5px;
+    box-shadow: none;
+    /* no shadows */
+
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity .12s ease, transform .12s ease;
+}
+
+/* Show on hover/focus */
+.hf-cell:hover .hf-popover,
+.hf-cell:focus-within .hf-popover {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Keep open while “Other” is active (forceOpen=true) */
+.hf-cell.force-open .hf-popover {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: auto !important;
+}
+
+/* Hide right after a concrete selection */
+.hf-cell.just-selected:hover .hf-popover {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Dropdown & "Other" textarea inside overlay — no borders, rounded 30px, focus border 007dc5 */
+.hf-select,
+.hf-other-input {
+    width: 100%;
+    background: #ffffff;
+    border: 2px solid transparent;
+    /* no visible border */
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    box-shadow: none;
+    /* no shadows */
+}
+
+.hf-select:focus,
+.hf-other-input:focus {
+    border-color: var(--brand-accent);
+    /* on focus 007dc5 */
+}
+
+.hf-other {
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.hf-other-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================================
+     Accessibility utility
+     ========================================= */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+     Responsive
+     ========================================= */
+@media (max-width: 840px) {
+    .hf-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hf-page {
+        padding: 24px 14px 56px;
+    }
+
+    .hf-title {
+        font-size: 16px;
+    }
+
+    .hf-logo img {
+        height: 56px;
+    }
+}
+
+/* ===========================
+   Mobile / Responsive Add-Ons
+   Paste at the END of app/hf/hf.css
+   =========================== */
+
+/* Slightly tighten spacing on tablets */
+@media (max-width: 1024px) {
+    .hf-page {
+        padding: 24px 16px 48px;
+    }
+
+    .hf-form {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .hf-calendar {
+        padding: 12px;
+    }
+
+    .hf-table {
+        border-spacing: 8px;
+    }
+
+    .hf-cell {
+        height: 150px;
+    }
+
+    .hf-title {
+        font-size: 16px;
+    }
+}
+
+/* Stack fields, keep header inside container, ensure calendar scrolls horizontally */
+@media (max-width: 840px) {
+    .hf-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .hf-form {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .hf-header {
+        gap: 12px;
+    }
+
+    .hf-logo img {
+        height: 56px;
+    }
+
+    /* Right-aligned titles / helper text stay right */
+    .hf-form h2 {
+        text-align: left;
+    }
+
+    .hf-hint {
+        text-align: left;
+    }
+
+    /* Calendar horizontal scroll with a sensible min width so cells don’t crush */
+    .hf-calendar {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hf-table {
+        min-width: 720px;
+        border-spacing: 8px;
+    }
+
+    .hf-cell {
+        height: 140px;
+    }
+}
+
+/* Phone: larger tap targets, smaller type, tighter cells, badges shrink */
+@media (max-width: 640px) {
+    .hf-page {
+        padding: 20px 12px 40px;
+    }
+
+    .hf-form {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .hf-title {
+        font-size: 15px;
+        letter-spacing: 0.07em;
+    }
+
+    .hf-form h2 {
+        font-size: 16px;
+    }
+
+    /* Inputs: bigger touch targets (44px+), full-width already */
+    .hf-form input,
+    .hf-form select,
+    .hf-form textarea {
+        padding: 12px 16px;
+        min-height: 44px;
+        font-size: 15px;
+    }
+
+    .hf-stack {
+        gap: 6px;
+    }
+
+    /* Calendar */
+    .hf-table {
+        min-width: 680px;
+        border-spacing: 8px;
+    }
+
+    .hf-cell {
+        height: 130px;
+    }
+
+    .hf-cell-body {
+        padding: 10px;
+    }
+
+    .hf-cell-content {
+        margin-top: 4px;
+        padding: 0 4px;
+    }
+
+    .hf-daytext {
+        font-size: 12px;
+    }
+
+    /* Corner badges shrink a bit */
+    .hf-cell-header {
+        height: 24px;
+    }
+
+    .hf-hd,
+    .hf-gd {
+        min-width: 24px;
+        height: 24px;
+        font-size: 11px;
+        padding: 0 6px;
+    }
+
+    /* Overlay controls: full width, big enough to tap */
+    .hf-popover {
+        left: 6px;
+        right: 6px;
+        bottom: 6px;
+        padding: 8px;
+    }
+
+    .hf-select,
+    .hf-other-input {
+        padding: 10px 14px;
+        min-height: 44px;
+        font-size: 15px;
+    }
+
+    .hf-other {
+        margin-top: 8px;
+        gap: 6px;
+    }
+
+    .hf-other-label {
+        font-size: 11px;
+    }
+}
+
+/* Small phones: tighten further so nothing clips */
+@media (max-width: 420px) {
+    .hf-logo img {
+        height: 52px;
+    }
+
+    .hf-title {
+        font-size: 14px;
+    }
+
+    .hf-form {
+        padding: 10px;
+    }
+
+    .hf-table {
+        min-width: 640px;
+        border-spacing: 6px;
+    }
+
+    .hf-cell {
+        height: 120px;
+    }
+
+    .hf-hd,
+    .hf-gd {
+        font-size: 10px;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+    }
+
+    .hf-daytext {
+        font-size: 11.5px;
+    }
+}
+
+/* Touch-friendly overlay behavior:
+     On touch devices, users won’t “hover”; make focus/active open the panel. */
+@media (hover: none) and (pointer: coarse) {
+
+    .hf-cell:active .hf-popover,
+    .hf-cell:focus-within .hf-popover {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .hf-popover {
+        transition: none;
+    }
+
+    .hf-submit {
+        transition: none;
+    }
+}
+
+/* <dialog> popup */
+.hf-dialog {
+    border: none;
+    border-radius: var(--radius);
+    padding: 24px;
+    width: min(92vw, 520px);
+    max-width: 520px;
+    background: #fff;
+    color: var(--text);
+}
+
+.hf-dialog::backdrop {
+    background: rgba(0, 0, 0, .35);
+}
+
+/* Titles inside dialog */
+.hf-dialog-title {
+    margin: 0 0 8px;
+    color: var(--brand-accent);
+    font-weight: 700;
+    font-size: 18px;
+    text-align: center;
+}
+
+.hf-dialog-text {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+/* Fallback overlay stays above everything */
+.hf-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    display: grid;
+    place-items: center;
+    z-index: 9999;
+}
+
+.hf-modal {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 24px;
+    width: min(92vw, 520px);
+}
+
+.hf-modal-title {
+    margin: 0 0 8px;
+    color: var(--brand-accent);
+    font-weight: 700;
+    font-size: 18px;
+    text-align: center;
+}
+
+.hf-modal-text {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+/* <dialog> popup */
+.hf-dialog {
+    border: none;
+    border-radius: var(--radius);
+    padding: 24px;
+    width: min(92vw, 520px);
+    max-width: 520px;
+    background: #fff;
+    color: var(--text);
+}
+
+.hf-dialog::backdrop {
+    background: rgba(0, 0, 0, .35);
+}
+
+/* Titles inside dialog */
+.hf-dialog-title {
+    margin: 0 0 8px;
+    color: var(--brand-accent);
+    font-weight: 700;
+    font-size: 18px;
+    text-align: center;
+}
+
+.hf-dialog-text {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+/* Fallback overlay stays above everything */
+.hf-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    display: grid;
+    place-items: center;
+    z-index: 9999;
+}
+
+.hf-modal {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 24px;
+    width: min(92vw, 520px);
+}
+
+.hf-modal-title {
+    margin: 0 0 8px;
+    color: var(--brand-accent);
+    font-weight: 700;
+    font-size: 18px;
+    text-align: center;
+}
+
+.hf-modal-text {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+/* Center the <dialog> */
+.hf-dialog[open] {
+    position: fixed;
+    /* ensure we control placement */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    /* avoid UA default centering quirks */
+    z-index: 10000;
+    /* above everything */
+    max-height: 90vh;
+    /* don't overflow screen */
+    overflow: auto;
+    /* scroll if needed */
+}
+
+/* Optional: slightly tighter on very small phones */
+@media (max-width: 420px) {
+    .hf-dialog[open] {
+        max-height: 85vh;
+        width: min(94vw, 520px);
+    }
+}
+
+/* “Select” hint pill */
+.hf-select-hint{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 10px;
+    border-radius:999px;
+    color:#007dc5; /* accent */
+    background: var(--badge-bg);
+    font-family: var(--font, Arial, Helvetica, sans-serif);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.02em;
+    pointer-events:none; /* don’t block hover */
+    transition: opacity .15s ease;
+  }
+  .hf-hint-icon{ width:14px; height:14px; }
+  
+  /* Keep the content centered when nothing selected */
+  .hf-cell-content{
+    display:grid;
+    place-items:center;
+    text-align:center;
+    gap:6px;
+  }
+  
+  /* Hide the hint while hovering so the dropdown has room */
+  .hf-cell:hover .hf-select-hint{ opacity:0; }
+  
+  /* MOBILE: put the native horizontal scrollbar at the TOP of .hf-calendar */
+@media (max-width: 768px){
+    /* .hf-calendar is the scroll container */
+    .hf-calendar{
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+  
+      /* Flip the container so the native bar renders at the top */
+      transform: scaleY(-1);
+    }
+  
+    /* Flip the immediate child back so content is normal */
+    .hf-calendar > .hf-cal-inner{
+      transform: scaleY(-1);
+    }
+  
+    /* Optional: ensure the table is wide enough to be scrollable on small screens */
+    .hf-table{
+      min-width: 720px; /* tweak to your layout */
+    }
+  
+    /* Brand styling for the native scrollbar (WebKit/Blink) */
+    .hf-calendar::-webkit-scrollbar{ height: 10px; }
+    .hf-calendar::-webkit-scrollbar-track{ background: #f1f2f2; }
+    .hf-calendar::-webkit-scrollbar-thumb{
+      background: #007dc5;
+      border-radius: 6px;
+    }
+  
+    /* Firefox styling */
+    .hf-calendar{
+      scrollbar-width: thin;
+      scrollbar-color: #007dc5 #f1f2f2; /* thumb track */
+    }
+  }
+
+  /* 1) Confine horizontal scrolling to the calendar container */
+.hf-calendar{
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 100vw;             /* keep within viewport */
+    overflow-x: auto;             /* scroll only here */
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  
+  
+  /* Optional: avoid accidental page-wide horizontal scroll elsewhere */
+  html, body { max-width: 100vw; overflow-x: hidden; }
+  
+  /* 3) MOBILE: put the native scrollbar at the TOP of .hf-calendar */
+  @media (max-width: 768px){
+    .hf-calendar{
+      transform: scaleY(-1);      /* flip so native bar renders on top */
+    }
+    .hf-calendar > .hf-cal-inner{
+      transform: scaleY(-1);      /* flip content back upright */
+    }
+  
+    /* Brand styling for the native scrollbar (WebKit/Blink) */
+    .hf-calendar::-webkit-scrollbar{ height: 10px; }
+    .hf-calendar::-webkit-scrollbar-track{ background: #f1f2f2; }
+    .hf-calendar::-webkit-scrollbar-thumb{
+      background: #007dc5;
+      border-radius: 6px;
+    }
+  
+    /* Firefox */
+    .hf-calendar{
+      scrollbar-width: thin;
+      scrollbar-color: #007dc5 #f1f2f2; /* thumb track */
+    }
+  }
+  
+  

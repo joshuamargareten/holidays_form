@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --brand-deep: #1b1464;
+            /* header, accents */
+            --brand-blue: #007dc5;
+            /* links, emphasis */
+            --brand-light: #f1f2f2;
+            /* page & card base */
+
+            --cell-h: 200px;
+            /* uniform day-card height (tweak as needed) */
+            --card-bg: var(--brand-light);
+            --card-hol-bg: #e7eef5;
+            /* fallback if color-mix unsupported */
+            --ink: #0f172a;
+            /* general text for form areas */
+            --muted: #475569;
+
+            --input-bg: #ffffff;
+            --input-br: #d6e1ea;
+            --input-radius: 30px;
+            --focus: #007dc5;
+        }
+
+        /* Prefer a soft blue tint when supported */
+        @supports (color: color-mix(in srgb, black, white)) {
+            :root {
+                --card-hol-bg: color-mix(in srgb, var(--brand-light) 82%, var(--brand-blue) 18%);
+            }
+        }
+
+        /* Reset & base */
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: auto;
+        }
+
+        body {
+            margin: 0 auto;
+            max-width: 1284px;
+            /* keep your printable width */
+            background: var(--brand-deep);
+            color: var(--brand-light);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            border: #fff solid 30px;
+            /* your white frame */
+        }
+
+        #co_content_container {
+            padding: 24px;
+        }
+
+        .month_view h2 {
+            margin: 0 0 8px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .month_view p {
+            margin: 0 0 16px;
+            color: #e6e8ee;
+        }
+
+        /* ===== Calendar as GRID (table markup retained) ===== */
+        #calendar {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 14px;
+            /* gutters between cards */
+            border-collapse: separate;
+            /* harmless with grid */
+        }
+
+        #calendar .row {
+            display: contents;
+        }
+
+        /* let header/cells become grid items */
+
+        /* Weekday header */
+        #calendar .row.header .item {
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: .2px;
+            padding: 12px 8px;
+            color: #eaf1f7;
+            border-radius: 30px;
+            background: transparent;
+        }
+
+        /* Day cards (uniform, rounded, no borders) */
+        #calendar td.item {
+            position: relative;
+            overflow: hidden;
+            background: var(--card-bg);
+            border-radius: 30px;
+            height: var(--cell-h) !important;
+            min-height: var(--cell-h);
+            padding: 16px;
+            color: var(--brand-deep);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Legacy wrappers: neutralize widths/padding that fight the layout */
+        #calendar td.item .expanded {
+            padding: 0;
+            width: auto !important;
+        }
+
+        #calendar td.item .expanded_inner {
+            padding: 0;
+        }
+
+        /* Badges (top-left/right) */
+        #calendar td.item .gregorian_date,
+        #calendar td.item .jewish_date {
+            position: absolute;
+            top: 10px;
+            padding: 6px 8px;
+            line-height: 1;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 12px;
+            user-select: none;
+            background: rgba(255, 255, 255, .65);
+        }
+
+        #calendar td.item .gregorian_date {
+            left: 10px;
+            color: var(--brand-deep);
+            background: rgba(27, 20, 100, .08);
+        }
+
+        #calendar td.item .jewish_date {
+            right: 10px;
+            color: var(--brand-blue);
+            background: rgba(0, 125, 197, .10);
+            direction: rtl;
+            font-family: "Noto Sans Hebrew", "Rubik", Arial, sans-serif;
+        }
+
+        /* Center content (holidays/parsha/etc.) */
+        #calendar td.item .content {
+            width: 100%;
+            display: grid;
+            place-items: center;
+        }
+
+        #calendar td.item .content .wrapper {
+            font-size: 15px;
+            color: var(--brand-deep);
+            height: 3em;
+        }
+
+        #calendar td.item .holidays {
+            font-weight: 700;
+        }
+
+        #calendar td.item .holidays .primary {
+            color: var(--brand-deep);
+        }
+
+        #calendar td.item .content .wrapper [align="center"] {
+            display: block;
+            font-weight: 700;
+            color: var(--brand-deep);
+        }
+
+        /* Highlights */
+        #calendar td.item.holiday,
+        #calendar td.item.shabbos {
+            background: var(--card-hol-bg);
+        }
+
+        #calendar td.item.holiday .holidays .primary,
+        #calendar td.item.shabbos .holidays .primary {
+            color: var(--brand-blue);
+        }
+
+        /* ===== Form styling (inside and below calendar) ===== */
+        #CalendarContentContainer form {
+            display: block;
+            color: #f8fafc;
+        }
+
+        #CalendarContentContainer form label {
+            display: block;
+            margin: 14px 2px 6px;
+            font-weight: 600;
+        }
+
+        #CalendarContentContainer form em {
+            font-style: normal;
+            color: #b9e2ff;
+        }
+
+        /* Inputs/selects/textarea */
+        #CalendarContentContainer input[type="text"],
+        #CalendarContentContainer input[type="tel"],
+        #CalendarContentContainer input[type="email"],
+        #CalendarContentContainer select,
+        #CalendarContentContainer textarea {
+            width: 100%;
+            background: var(--input-bg);
+            color: var(--ink);
+            border: 1px solid var(--input-br);
+            border-radius: var(--input-radius);
+            padding: 12px 14px;
+            line-height: 1.4;
+            outline: none;
+            box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+            transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+        }
+
+        /* Make selects within day cells feel compact but readable */
+        #calendar td.item select {
+            margin-top: 10px;
+            max-width: 100%;
+        }
+
+        /* Focus states */
+        #CalendarContentContainer input:focus,
+        #CalendarContentContainer select:focus,
+        #CalendarContentContainer textarea:focus {
+            border-color: var(--focus);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent);
+        }
+
+        /* Button */
+        #CalendarContentContainer button[type="submit"] {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--brand-blue);
+            color: #fff;
+            font-weight: 700;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: transform .05s ease, filter .15s ease, opacity .15s ease;
+        }
+
+        #CalendarContentContainer button[type="submit"]:hover {
+            filter: brightness(1.05);
+        }
+
+        #CalendarContentContainer button[type="submit"]:active {
+            transform: translateY(1px);
+        }
+
+        /* Small helpers */
+        .desktop-only {
+            display: inline;
+        }
+
+        @media (max-width: 720px) {
+            :root {
+                --cell-h: 130px;
+            }
+
+            #calendar {
+                gap: 10px;
+            }
+
+            #calendar .row.header .item {
+                font-size: 13px;
+                padding: 10px 6px;
+            }
+
+            #calendar td.item {
+                padding: 12px;
+            }
+
+            #calendar td.item .gregorian_date,
+            #calendar td.item .jewish_date {
+                top: 8px;
+                font-size: 12px;
+            }
+        }
+
+        /* Print-friendly */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+                border: none;
+            }
+
+            #co_content_container {
+                padding: 0;
+            }
+
+            #calendar {
+                gap: 10px;
+            }
+
+            #calendar .row.header .item {
+                color: #fff;
+                background: #1b1464 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            #calendar td.item.holiday,
+            #calendar td.item.shabbos {
+                background: rgba(0, 125, 197, .16) !important;
+            }
+
+            #CalendarContentContainer input,
+            #CalendarContentContainer select,
+            #CalendarContentContainer textarea {
+                border: 1px solid #bbb;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="co_content_container" class="content">
+        <div id="CalendarContentContainer" class="month_view">
+            <form
+                action='https://forms.zohopublic.com/theteklink/form/TeklinkSetYourYomTovSchedule1/formperma/bZcQHc8-diDDw9gRQ89tHhSQiQUYzAVz6rOQUnoVOmk/htmlRecords/submit'
+                name='form' id='form' method='POST' accept-charset='UTF-8' enctype='multipart/form-data'>
+                <h2>Company &amp; Contact Info</h2>
+                <p></p>
+                <!--Single Line-->
+                <label>
+                    Company Name
+                    <em>*</em>
+                </label>
+                <input type="text" name="SingleLine" value="" fieldType=1 maxlength="255" placeholder="" />
+                <!--Email-->
+                <label> Email
+                    <em>*</em>
+                </label>
+                <input type="text" maxlength="255" name="Email" value="" fieldType=9 placeholder="" />
+                <!--Phone-->
+                <label> Company Phone
+                    <em>*</em>
+                </label>
+                <input type="text" compname="PhoneNumber" name="PhoneNumber_countrycode" maxlength="3" phoneFormat="2"
+                    size="3" value="" fieldType=11 id="PhoneNumber_countrycode" />
+                <!--Number-->
+                <label> Your Extension
+                </label>
+                <input type="text" name="Number" value="" maxlength="18" placeholder="" />
+                <!--Name-->
+                <label> Name
+                    <em>*</em>
+                </label>
+                <input type="text" maxlength="255" name="Name_First" fieldType=7 placeholder="" />
+                <label>First Name</label>
+                <input type="text" maxlength="255" name="Name_Last" fieldType=7 placeholder="" />
+                <label>Last Name</label>
+                <h2>Yom Tov Schedule</h2>
+
+                <table border="0" cellpadding="0" cellspacing="0">
+                    <tbody id="calendar" class="month ">
+                        <tr class="row header">
+                            <th class="item">
+                                Sunday
+                            </th>
+                            <th class="item">
+                                Monday
+                            </th>
+                            <th class="item">
+                                Tuesday
+                            </th>
+                            <th class="item">
+                                Wednesday
+                            </th>
+                            <th class="item">
+                                Thursday
+                            </th>
+                            <th class="item">
+                                Friday
+                            </th>
+                            <th class="item">
+                                Shabbos
+                            </th>
+                        </tr>
+
+
+                        <tr class="row" first_row="true">
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/21/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כח</div>
+                                            <div class="gregorian_date secondary">21</div>
+
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/22/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כט</div>
+                                            <div class="gregorian_date secondary">22</div>
+
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Erev Rosh Hashanah</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown9">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="No Schedule Changes">No Schedule Changes</option>
+                                            <option value="Open till 1 PM">Open till 1 PM</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item holiday" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/23/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+                                            <div class="jewish_date primary">א</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">23
+                                            </div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div class="primary">Rosh Hashanah</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item holiday" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/24/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">ב</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">24</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div class="primary">Rosh Hashanah</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/25/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">ג</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">25</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Tzom Gedaliah</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/26/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">ד</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">26</div>
+                                            <div class="content">
+                                                <div class="wrapper">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </td>
+
+                            <td valign="top" class="item shabbos" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/27/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">ה</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">27</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+
+                                                <div align="center">
+                                                    Vayelech
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <tr class="row">
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/28/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">ו</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">28</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/29/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">ז</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">29</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="9/30/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">ח</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">30</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/01/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">ט</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">1</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Erev Yom Kippur</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown1">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="No Schedule Changes">No Schedule Changes</option>
+                                            <option value="Open till 1 PM">Open till 1 PM</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item holiday" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/02/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">י</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">2</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div class="primary">Yom Kippur</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown8">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/03/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">יא</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">3</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item shabbos" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/04/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">יב</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">4</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+
+                                                <div align="center">
+                                                    Ha'azinu
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <tr class="row">
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/05/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">יג</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">5</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/06/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">יד</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">6</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Erev Sukkos</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown10">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="No Schedule Changes">No Schedule Changes</option>
+                                            <option value="Open till 1 PM">Open till 1 PM</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item holiday" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/07/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">טו</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">7</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div class="primary">Sukkos</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown3">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item holiday" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/08/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">טז</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">8</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div class="primary">Sukkos</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown3">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/09/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">יז</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">9</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Chol Hamoed Sukkos</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown5">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                            <option value="Open - Regular business day schedule">Open - Regular business
+                                                day schedule</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/10/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">יח</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">10</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Chol Hamoed Sukkos</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown11">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                            <option value="Closed - Regular Friday schedule">Closed - Regular Friday
+                                                schedule</option>
+                                            <option value="Open - Regular Friday schedule">Open - Regular Friday
+                                                schedule</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item shabbos" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/11/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">יט</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">11</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Chol Hamoed Sukkos</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <tr class="row">
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/12/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כ</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">12</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Chol Hamoed Sukkos</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown2">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                            <option value="Closed - Regular Sunday schedule">Closed - Regular Sunday
+                                                schedule</option>
+                                            <option value="Open - Regular Sunday schedule">Open - Regular Sunday
+                                                schedule</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/13/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כא</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">13</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div>Hoshana Rabbah</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown6">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="No Schedule Changes">No Schedule Changes</option>
+                                            <option value="Open till 1 PM">Open till 1 PM</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item holiday" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/14/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כב</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">14</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div class="primary">Shemini Atzeres</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown4">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item holiday" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/15/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כג</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">15</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+                                                <div class="holidays">
+
+                                                    <div class="primary">Simchas Torah</div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <select name="Dropdown4">
+                                            <option selected="true" value="-Select-">-Select-</option>
+                                            <option value="Closed - Teklink to set a holiday closed greeting">Closed -
+                                                Teklink to set a holiday closed
+                                                greeting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/16/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כד</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">16</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/17/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כה</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">17</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td valign="top" class="item shabbos" style="height: 129px;">
+                                <div class="expanded">
+                                    <div class="expanded_inner" date="10/18/2025">
+                                        <div class="header">
+                                            <div class="float_right close"></div>
+
+                                            <div class="jewish_date primary">כו</div>
+                                            <div class="gregorian_date secondary"><span class="desktop-only">18</div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="wrapper">
+
+
+                                                <div align="center">
+                                                    Bereishis
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+                <label>
+                    Voicemails should be sent to:
+                    <em>*</em>
+                </label>
+                <select name="Dropdown7">
+                    <option selected="true" value="-Select-">-Select-</option>
+                    <option value="Same voice mail as night">Same voice mail as night</option>
+                </select>
+                <!--Multi Line-->
+                <label> Multi Line
+                </label>
+                <textarea name="MultiLine" maxlength="65535" placeholder=""></textarea>
+                <button type="submit"><em>Submit</em></button>
+            </form>
+
+
+        </div>
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+[
+    {
+        "hebrew_date": 28,
+        "gregorian_date": 21,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 29,
+        "gregorian_date": 22,
+        "day_text": "Erev Rosh Hashanah",
+        "holiday": false,
+        "options": [
+            "No schedule changes",
+            "Open till 1 PM",
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 1,
+        "gregorian_date": 23,
+        "day_text": "Rosh Hashanah",
+        "holiday": true,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 2,
+        "gregorian_date": 24,
+        "day_text": "Rosh Hashanah",
+        "holiday": true,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 3,
+        "gregorian_date": 25,
+        "day_text": "Tzom Gedaliah",
+        "holiday": false
+    },
+    {
+        "hebrew_date": 4,
+        "gregorian_date": 26,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 5,
+        "gregorian_date": 27,
+        "day_text": "Vayelech",
+        "holiday": false
+    },
+    {
+        "hebrew_date": 6,
+        "gregorian_date": 28,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 7,
+        "gregorian_date": 29,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 8,
+        "gregorian_date": 30,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 9,
+        "gregorian_date": 1,
+        "day_text": "Erev Yom Kippur",
+        "holiday": false,
+        "options": [
+            "No schedule changes",
+            "Open till 1 PM",
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 10,
+        "gregorian_date": 2,
+        "day_text": "Yom Kippur",
+        "holiday": true,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 11,
+        "gregorian_date": 3,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 12,
+        "gregorian_date": 4,
+        "day_text": "Ha'azinu",
+        "holiday": false
+    },
+    {
+        "hebrew_date": 13,
+        "gregorian_date": 5,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 14,
+        "gregorian_date": 6,
+        "day_text": "Erev Sukkos",
+        "holiday": false,
+        "options": [
+            "No schedule changes",
+            "Open till 1 PM",
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 15,
+        "gregorian_date": 7,
+        "day_text": "Sukkos",
+        "holiday": true,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 16,
+        "gregorian_date": 8,
+        "day_text": "Sukkos",
+        "holiday": true,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 17,
+        "gregorian_date": 9,
+        "day_text": "Chol Hamoed Sukkos",
+        "holiday": false,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting",
+            "Open - Regular business day schedule"
+        ]
+    },
+    {
+        "hebrew_date": 18,
+        "gregorian_date": 10,
+        "day_text": "Chol Hamoed Sukkos",
+        "holiday": false,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting",
+            "Closed - Regular Friday schedule",
+            "Open - Regular Friday schedule"
+        ]
+    },
+    {
+        "hebrew_date": 19,
+        "gregorian_date": 11,
+        "day_text": "Chol Hamoed Sukkos",
+        "holiday": false
+    },
+    {
+        "hebrew_date": 20,
+        "gregorian_date": 12,
+        "day_text": "Chol Hamoed Sukkos",
+        "holiday": false,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting",
+            "Closed - Regular Sunday schedule",
+            "Open - Regular Sunday schedule"
+        ]
+    },
+    {
+        "hebrew_date": 21,
+        "gregorian_date": 13,
+        "day_text": "Hoshana Rabbah",
+        "holiday": false,
+        "options": [
+            "No schedule changes",
+            "Open till 1 PM",
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 22,
+        "gregorian_date": 14,
+        "day_text": "Shemini Atzeres",
+        "holiday": true,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 23,
+        "gregorian_date": 15,
+        "day_text": "Simchas Torah",
+        "holiday": true,
+        "options": [
+            "Closed - Teklink to set a holiday closed greeting"
+        ]
+    },
+    {
+        "hebrew_date": 24,
+        "gregorian_date": 16,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 25,
+        "gregorian_date": 17,
+        "holiday": false
+    },
+    {
+        "hebrew_date": 26,
+        "gregorian_date": 18,
+        "day_text": "Bereishis",
+        "holiday": false
+    }
+]

@@ -1,0 +1,38 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/bfde0_next_dist_88ef5452._.js",
+      "static/chunks/teklink_holiday_holidays_form_app_favicon_ico_mjs_df276559._.js",
+      "static/chunks/[root-of-the-server]__b5d47148._.css",
+      "static/chunks/teklink_holiday_holidays_form_app_layout_469457cd.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_a4a2f063._.js",
+      "static/chunks/bfde0_next_dist_compiled_react-dom_ddb032fb._.js",
+      "static/chunks/bfde0_next_dist_compiled_next-devtools_index_2d55fa01.js",
+      "static/chunks/bfde0_next_dist_compiled_b4741852._.js",
+      "static/chunks/bfde0_next_dist_client_174c1593._.js",
+      "static/chunks/bfde0_next_dist_6869a851._.js",
+      "static/chunks/bfde0_@swc_helpers_cjs_d0e5aca9._.js",
+      "static/chunks/teklink_holiday_holidays_form_a0ff3932._.js",
+      "static/chunks/turbopack-teklink_holiday_holidays_form_a50fb498._.js"
+    ],
+    "/page": [
+      "static/chunks/bfde0_next_dist_88ef5452._.js",
+      "static/chunks/teklink_holiday_holidays_form_app_favicon_ico_mjs_df276559._.js",
+      "static/chunks/[root-of-the-server]__b5d47148._.css",
+      "static/chunks/teklink_holiday_holidays_form_app_layout_469457cd.js",
+      "static/chunks/bfde0_next_dist_client_components_builtin_global-error_6cf271df.js",
+      "static/chunks/teklink_holiday_holidays_form_493207cd._.js",
+      "static/chunks/teklink_holiday_holidays_form_app_hf_hf_5f592402.css",
+      "static/chunks/teklink_holiday_holidays_form_app_page_6cf271df.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_a4a2f063._.js",
+      "static/chunks/bfde0_next_dist_compiled_react-dom_ddb032fb._.js",
+      "static/chunks/bfde0_next_dist_compiled_next-devtools_index_2d55fa01.js",
+      "static/chunks/bfde0_next_dist_compiled_b4741852._.js",
+      "static/chunks/bfde0_next_dist_client_174c1593._.js",
+      "static/chunks/bfde0_next_dist_6869a851._.js",
+      "static/chunks/bfde0_@swc_helpers_cjs_d0e5aca9._.js",
+      "static/chunks/teklink_holiday_holidays_form_a0ff3932._.js",
+      "static/chunks/turbopack-teklink_holiday_holidays_form_a50fb498._.js"
+    ]
+  }
+}
